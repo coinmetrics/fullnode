@@ -21,7 +21,7 @@
     generatedFlake = utils.lib.${system}.makeFlake {
       inherit makeImageConfig;
       name = "geth";
-      version = "1.17.10";
+      version = "1.17.11";
       vars = {
         buildGoModule = pkgs.buildGo127Module;
       };

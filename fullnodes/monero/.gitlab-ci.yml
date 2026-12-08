@@ -2,10 +2,10 @@ build monero:
   extends: .generic-build
   variables:
     FULLNODE: monero
-    VERSION: "0_18_4_6"
+    VERSION: "0_18_5_5"
 
 publish monero:
   extends: .generic-publish
   variables:
     FULLNODE: monero
-    VERSION: "0_18_4_6"
+    VERSION: "0_18_5_5"

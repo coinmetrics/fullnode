@@ -11,14 +11,14 @@
 
 stdenv.mkDerivation rec {
   pname = "monero";
-  version = "0.18.4.6";
+  version = "0.18.5.5";
 
   src = fetchFromGitHub {
     owner = "monero-project";
     repo = "monero";
     rev = "refs/tags/v${version}";
     fetchSubmodules = true;
-    hash = "sha256-5iqzzXvh6KDVO1V91/DlYpfmTdbgBDeAzL27GxTPA2g=";
+    hash = "sha256-pG5NGuFqHFYjISpqhHhslTZso0YPPM1yPca217Eu4JY=";
   };
 
   nativeBuildInputs = [ cmake ninja pkg-config ];

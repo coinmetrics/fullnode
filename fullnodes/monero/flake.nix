@@ -24,7 +24,7 @@
     generatedFlake = utils.lib.${system}.makeFlake {
       inherit makeImageConfig;
       name = "monero";
-      version = "0.18.4.6";
+      version = "0.18.5.5";
     };
   in {
     packages = generatedFlake.packages;

@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation rec {
   pname = "dash";
-  version = "23.0.0";
+  version = "24.0.5";
 
   src = fetchFromGitHub {
     owner = "dashpay";
     repo = "dash";
     rev = "v${version}";
-    hash = "sha256-02Ruxl1bBFqLhmrTYb7HDQ3DGzEva3R+MCOfvFZTNwQ=";
+    hash = "sha256-+9iPpSwh0o1ovbcKqVONs9IYdveKhr3ALzxGpKMPTtM=";
   };
 
   nativeBuildInputs = [

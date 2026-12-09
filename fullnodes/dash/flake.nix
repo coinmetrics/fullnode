@@ -24,7 +24,7 @@
     generatedFlake = utils.lib.${system}.makeFlake {
       inherit makeImageConfig;
       name = "dash";
-      version = "24.0.0";
+      version = "24.0.5";
       vars = {
         boost = pkgs.boost182;
       };

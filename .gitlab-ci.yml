@@ -8,6 +8,17 @@ default:
     name: docker.io/coinmetrics/nix-builder:latest
     pull_policy: if-not-present
 
+validate-ci-config:
+  stage: build
+  image: docker.io/coinmetrics/nix-builder:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [".gitlab-ci.yml"]
+  script:
+    - echo "GitLab loaded the CI configuration and its includes"
+  tags:
+    - rt-containerd
+
 .generic-build:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" || ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "schedule")
@@ -62,7 +73,6 @@ default:
 # We separate each asset into its own .gitlab-ci.yml to avoid the old behaviour of rebuilding all images if we change the global .gitlab-ci.yml
 include:
  - fullnodes/algorand/.gitlab-ci.yml
- - fullnodes/avalanche-rosetta/.gitlab-ci.yml
  - fullnodes/avalanchego/.gitlab-ci.yml
  - fullnodes/bitcoin-cash/.gitlab-ci.yml
  - fullnodes/bitcoin-gold/.gitlab-ci.yml
